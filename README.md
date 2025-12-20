@@ -11,7 +11,7 @@ Projet réalisé dans le cadre du module **Algorithmique & POO (A2 – ESILV)**
 Ce projet consiste à concevoir et développer un **jeu de lettres en console**, inspiré des jeux de recherche de mots sur une grille.  
 Deux joueurs s’affrontent à tour de rôle en proposant des mots qu’ils doivent pouvoir **former sur un plateau de lettres**, selon des règles précises de déplacement.
 
-Le projet met en œuvre les notions fondamentales vues en cours :
+Le projet met en œuvre les notions vues en cours :
 - Programmation orientée objet
 - Manipulation de tableaux et de collections
 - Recherche récursive (backtracking)
