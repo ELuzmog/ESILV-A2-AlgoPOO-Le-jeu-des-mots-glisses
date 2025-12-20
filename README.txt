@@ -1,0 +1,1 @@
+ATTENTION : ce projet a été réalisé avec Visual Studio 2026. Il est possible que vous rencontriez des difficultés pour ouvrir le projet (.slnx). Pensez à mettre à jour Visual Studio vers la version 2026.

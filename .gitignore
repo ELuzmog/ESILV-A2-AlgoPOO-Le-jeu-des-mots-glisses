@@ -1,0 +1,21 @@
+# ===== Visual Studio =====
+.vs
+bin
+obj
+
+# ===== Build outputs =====
+.exe
+.dll
+.pdb
+
+# ===== User-specific files =====
+.user
+.suo
+
+# ===== Logs & temp =====
+.log
+.cache
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
