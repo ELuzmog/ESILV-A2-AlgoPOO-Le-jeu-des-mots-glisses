@@ -11,7 +11,7 @@ Projet du module Algorithmique et programmation orientée objet, 2e année à l'
 ## Règles
 
 - La première lettre du mot se trouve sur la ligne du bas. Les suivantes se touchent, diagonales comprises, et une case ne sert qu'une fois par mot.
-- Le mot doit figurer dans le dictionnaire (environ 130 000 mots) et ne pas avoir déjà été trouvé.
+- Le mot doit figurer dans le dictionnaire (environ 130 000 mots) et ne pas avoir déjà été trouvé par le même joueur.
 - Le score est la somme des poids des lettres, multipliée par la longueur du mot.
 - La partie s'arrête quand le temps est écoulé, quand la grille est vide ou après quatre tours sans mot trouvé.
 
@@ -27,15 +27,15 @@ Projet du module Algorithmique et programmation orientée objet, 2e année à l'
 
 ## Lancer le projet
 
-Il faut le SDK .NET 10. Le programme lit ses fichiers dans le dossier courant, donc lance-le depuis `Fichiers Annexes` :
+Il faut le SDK .NET 10.
 
 ```bash
 git clone https://github.com/ELuzmog/ESILV-A2-AlgoPOO-Le-jeu-des-mots-glisses.git
-cd "ESILV-A2-AlgoPOO-Le-jeu-des-mots-glisses/Fichiers Annexes"
-dotnet run --project ../A2_AlgorithmiquePOO_Projet.csproj
+cd ESILV-A2-AlgoPOO-Le-jeu-des-mots-glisses
+dotnet run
 ```
 
-Au menu, choisis une grille aléatoire ou l'un des dix plateaux fournis, de `Plateau1.csv` à `Plateau10.csv`. Pour ouvrir la solution `.slnx`, il faut une version récente de Visual Studio (le projet a été fait avec la version 2026).
+Au menu, choisis une grille aléatoire ou l'un des dix plateaux fournis, de `Plateau1.csv` à `Plateau10.csv`. Pendant une partie, tape 0 pour revenir au menu. Pour ouvrir la solution `.slnx`, il faut une version récente de Visual Studio (le projet a été fait avec la version 2026).
 
 ## Auteurs
 

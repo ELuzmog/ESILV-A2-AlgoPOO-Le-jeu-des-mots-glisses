@@ -26,6 +26,9 @@ namespace A2_AlgorithmiquePOO_Projet
         // Sert à arrêter la partie si les joueurs n'arrivent plus à jouer (ici >= 4 tours)
         private static int toursSansMot = 0;
 
+        // Devient vrai si un joueur tape 0 pendant son tour pour revenir au menu
+        private static bool retourMenu = false;
+
         // Date et heure de fin de la partie (fin globale)
         // On compare DateTime.Now à finPartie pour décider si on stop
         private static DateTime finPartie;
@@ -98,6 +101,17 @@ namespace A2_AlgorithmiquePOO_Projet
         public static void Configuration(bool depuisFichier)
         {
             Console.Clear();
+
+            // Sans ces deux fichiers, la partie ne peut pas être créée
+            if (!File.Exists("Lettres.txt") || !File.Exists("MotsFrancais.txt"))
+            {
+                Console.WriteLine("Lettres.txt ou MotsFrancais.txt est introuvable.");
+                Console.WriteLine("Lancez le jeu depuis le dossier \"Fichiers Annexes\".");
+                Console.WriteLine("\nAppuyez sur une touche pour revenir au menu...");
+                Console.ReadKey();
+                return;
+            }
+
             Console.WriteLine("--- CONFIGURATION DE LA PARTIE ---\n");
             Console.WriteLine("(Tapez 0 à tout moment pour revenir au menu)\n");
 
@@ -193,7 +207,7 @@ namespace A2_AlgorithmiquePOO_Projet
 
                 while (!fichierOK)
                 {
-                    Console.Write("\nNom du fichier CSV (ex : Test1.csv) : ");
+                    Console.Write("\nNom du fichier CSV (ex : Plateau1.csv) : ");
                     string saisie = Console.ReadLine();
 
                     // Sécurité null
@@ -214,7 +228,7 @@ namespace A2_AlgorithmiquePOO_Projet
                     // Si l'utilisateur appuie juste sur Entrée, on propose un fichier par défaut
                     if (saisie.Length == 0)
                     {
-                        saisie = "Test1.csv";
+                        saisie = "Plateau1.csv";
                     }
 
                     // File.Exists vérifie l'existence réelle du fichier sur disque
@@ -428,6 +442,7 @@ namespace A2_AlgorithmiquePOO_Projet
         private static void LancerBoucleJeu()
         {
             bool enCours = true;
+            retourMenu = false;
 
             // Boucle globale : elle s'arrête quand une condition de fin est atteinte
             while (enCours)
@@ -452,6 +467,12 @@ namespace A2_AlgorithmiquePOO_Projet
                 {
                     // Sinon, on joue un tour complet
                     JouerUnTour();
+
+                    // Un joueur a tapé 0 : on quitte la partie
+                    if (retourMenu)
+                    {
+                        return;
+                    }
 
                     // 3) Fin de partie si personne ne trouve de mot pendant 4 tours consécutifs
                     if (toursSansMot >= 4)
@@ -528,8 +549,16 @@ namespace A2_AlgorithmiquePOO_Projet
                 // Commande retour menu
                 if (mot == RETOUR_MENU)
                 {
-                    // On quitte immédiatement le tour (on revient à la boucle principale)
+                    // On quitte le tour, puis la boucle principale s'arrête
+                    retourMenu = true;
                     return;
+                }
+
+                // ReadLine bloque : le temps a pu s'écouler pendant la saisie
+                // Dans ce cas, le mot n'est pas pris en compte
+                if (DateTime.Now >= fin)
+                {
+                    break;
                 }
 
                 if (mot.Length == 0)
