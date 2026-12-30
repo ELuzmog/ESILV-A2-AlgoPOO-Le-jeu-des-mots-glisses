@@ -1,103 +1,42 @@
-# 🎮 A2 – Algorithmique & Programmation Orientée Objet  
-## Le jeu des mots glissés
+# Le jeu des mots glissés
 
-Projet réalisé dans le cadre du module **Algorithmique & POO (A2 – ESILV)**  
-**Auteurs :** Joseph PHAM & Eliot OHAYON
+![C#](https://img.shields.io/badge/C%23-.NET%2010-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![Console](https://img.shields.io/badge/interface-console-333333?style=flat-square)
+![Licence MIT](https://img.shields.io/badge/licence-MIT-lightgrey?style=flat-square)
 
----
+Jeu de lettres à deux joueurs, dans la console. Chacun cherche à son tour un mot sur la grille. Les lettres trouvées disparaissent et celles du dessus tombent, donc la grille change à chaque coup.
 
-## 📌 Présentation du projet
+Projet du module Algorithmique et programmation orientée objet, 2e année à l'ESILV (décembre 2025).
 
-Ce projet consiste à concevoir et développer un **jeu de lettres en console**, inspiré des jeux de recherche de mots sur une grille.  
-Deux joueurs s’affrontent à tour de rôle en proposant des mots qu’ils doivent pouvoir **former sur un plateau de lettres**, selon des règles précises de déplacement.
+## Règles
 
-Le projet met en œuvre les notions vues en cours :
-- Programmation orientée objet
-- Manipulation de tableaux et de collections
-- Recherche récursive (backtracking)
-- Lecture / écriture de fichiers
-- Structuration propre d’un projet C#
+- La première lettre du mot se trouve sur la ligne du bas. Les suivantes se touchent, diagonales comprises, et une case ne sert qu'une fois par mot.
+- Le mot doit figurer dans le dictionnaire (environ 130 000 mots) et ne pas avoir déjà été trouvé.
+- Le score est la somme des poids des lettres, multipliée par la longueur du mot.
+- La partie s'arrête quand le temps est écoulé, quand la grille est vide ou après quatre tours sans mot trouvé.
 
----
+## Côté code
 
-## 🧠 Principe du jeu
+| Classe | Rôle |
+|---|---|
+| `Plateau` | Génère la grille ou la lit dans un CSV, cherche les mots par retour sur trace, fait tomber les lettres, calcule les scores |
+| `Dictionnaire` | Trie les mots et les retrouve par recherche dichotomique récursive |
+| `Jeu` | Alterne les joueurs et valide les mots |
+| `Joueur` | Garde le nom, le score et les mots trouvés |
+| `Interface` | Gère les menus, les saisies et l'affichage |
 
-- Le jeu se joue à **deux joueurs**.
-- Un plateau de lettres est soit :
-  - chargé depuis un fichier **CSV**,  
-  - soit **généré aléatoirement** à partir d’un fichier de configuration des lettres.
-- À chaque tour :
-  - un joueur propose un mot,
-  - le mot est vérifié (longueur, dictionnaire, unicité, présence sur le plateau),
-  - si valide, il est retiré du plateau et rapporte des points.
-- La partie se termine :
-  - lorsque le temps total est écoulé,
-  - lorsque le plateau est vide,
-  - ou après plusieurs tours consécutifs sans mot valide.
+## Lancer le projet
 
----
+Il faut le SDK .NET 10. Le programme lit ses fichiers dans le dossier courant, donc lance-le depuis `Fichiers Annexes` :
 
-## 🧩 Architecture du projet
+```bash
+git clone https://github.com/ELuzmog/ESILV-A2-AlgoPOO-Le-jeu-des-mots-glisses.git
+cd "ESILV-A2-AlgoPOO-Le-jeu-des-mots-glisses/Fichiers Annexes"
+dotnet run --project ../A2_AlgorithmiquePOO_Projet.csproj
+```
 
-Le projet est structuré autour des classes suivantes :
+Au menu, choisis une grille aléatoire ou l'un des dix plateaux fournis, de `Plateau1.csv` à `Plateau10.csv`. Pour ouvrir la solution `.slnx`, il faut une version récente de Visual Studio (le projet a été fait avec la version 2026).
 
-- **`Interface`**  
-  Gère l’intégralité des interactions utilisateur : menus, saisies, affichages, messages d’erreur.
+## Auteurs
 
-- **`Jeu`**  
-  Contient la logique de la partie : alternance des joueurs, validation des mots, mise à jour du score et du plateau.
-
-- **`Plateau`**  
-  Représente la grille de jeu et implémente :
-  - la génération aléatoire,
-  - la lecture CSV,
-  - la recherche récursive des mots,
-  - la mise à jour du plateau (gravité),
-  - le calcul des scores.
-
-- **`Dictionnaire`**  
-  Charge les mots depuis un fichier texte, les trie et permet une recherche dichotomique récursive.
-
-- **`Joueur`**  
-  Représente un joueur (nom, score, mots trouvés).
-
-Un **diagramme UML** est fourni pour illustrer les relations entre les classes.
-
----
-
-## 📁 Organisation des fichiers
-
-- `*.cs` : code source du projet  
-- `Fichiers Annexes/`
-  - `Lettres.txt` : configuration des lettres (occurrences, poids)
-  - `MotsFrancais.txt` : dictionnaire utilisé par le jeu
-  - `PlateauX.csv` : plateaux de test
-- `Diagramme UML.pdf` : diagramme de classes
-- `Document explicatif.pdf` : description détaillée du fonctionnement
-- `README.md` : ce fichier
-
----
-
-## 🛠️ Prérequis techniques
-
-- **Langage :** C#
-- **Framework :** .NET 10.0 (Core)
-- **IDE :** Visual Studio 2026
-
----
-
-## ⚠️ Compatibilité Visual Studio
-
-> **ATTENTION**  
-> Ce projet a été réalisé avec **Visual Studio 2026**.  
-> Il utilise le format de solution **`.slnx`**.  
->  
-> Si vous rencontrez des difficultés à l’ouverture du projet, veuillez **mettre à jour Visual Studio vers la version 2026**.
-
----
-
-## 🚀 Lancer le projet
-
-1. Cloner le dépôt GitHub :
-   ```bash
-   git clone https://github.com/ELuzmog/ESILV-A2-AlgoPOO-Le-jeu-des-mots-glisses.git
+Joseph Pham et Eliot Ohayon. Le diagramme UML et le document explicatif sont à la racine du dépôt. Code sous licence [MIT](LICENSE).
